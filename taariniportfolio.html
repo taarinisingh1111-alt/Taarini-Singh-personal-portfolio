@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal portfolio exploring media, creativity, fitness technology and adventure.">
+  <title>My Portfolio | Creative Mind, Curious Spirit</title>
+  <style>
+    :root {
+      --bg: #090b18;
+      --surface: #12162a;
+      --surface-2: #191e37;
+      --text: #f5f6ff;
+      --muted: #a9aec8;
+      --blue: #5b8cff;
+      --purple: #a56bff;
+      --cyan: #61e6e6;
+      --line: rgba(255,255,255,.1);
+      --shadow: 0 22px 60px rgba(0,0,0,.28);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(91,140,255,.15), transparent 28rem),
+        radial-gradient(circle at 88% 35%, rgba(165,107,255,.13), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9,11,24,.78); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.08rem; font-weight: 850; letter-spacing: -.04em; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .91rem; font-weight: 650; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+    .hero { padding: 104px 0 92px; min-height: 620px; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px; }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--cyan); }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.1rem); line-height: 1.04; letter-spacing: -.065em; max-width: 720px; }
+    .gradient-text { background: linear-gradient(100deg, var(--cyan), #83a7ff 48%, #c18aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); font-size: 1.06rem; max-width: 620px; margin: 26px 0 32px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 0; border-radius: 999px; padding: 14px 23px; font-weight: 800;
+      color: #07101d; background: linear-gradient(105deg, var(--cyan), #8aa5ff 55%, #bd8cff);
+      box-shadow: 0 10px 30px rgba(91,140,255,.25); transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(91,140,255,.34); }
+    .hero-art { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .orb { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: linear-gradient(135deg, rgba(91,140,255,.85), rgba(165,107,255,.7)); filter: blur(1px); box-shadow: 0 0 100px rgba(91,140,255,.28); }
+    .art-card { position: relative; width: min(100%, 390px); padding: 28px; border: 1px solid rgba(255,255,255,.2); border-radius: 30px; background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.045)); backdrop-filter: blur(18px); box-shadow: var(--shadow); transform: rotate(3deg); }
+    .art-top { display: flex; justify-content: space-between; align-items: center; color: #dfe6ff; font-size: .8rem; }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+    .art-symbol { display: grid; place-items: center; height: 190px; font-size: 6rem; text-shadow: 0 12px 40px rgba(0,0,0,.25); }
+    .art-caption { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+    .art-caption strong { font-size: 1.15rem; display: block; }
+    .art-caption span { color: #c3c9e2; font-size: .82rem; }
+    .floating-tag { position: absolute; border: 1px solid var(--line); background: rgba(18,22,42,.9); padding: 11px 15px; border-radius: 15px; box-shadow: var(--shadow); font-size: .83rem; font-weight: 750; }
+    .tag-one { top: 45px; right: 0; } .tag-two { bottom: 45px; left: 0; }
+    section { padding: 88px 0; }
+    .section-heading { margin-bottom: 38px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.12; letter-spacing: -.05em; margin-bottom: 12px; }
+    .section-heading p { color: var(--muted); max-width: 650px; }
+    .about-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .panel { background: linear-gradient(145deg, rgba(25,30,55,.94), rgba(16,20,39,.92)); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+    .panel p { color: var(--muted); }
+    .panel p + p { margin-top: 14px; }
+    .mini-stat { display: flex; gap: 15px; align-items: center; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .mini-stat:last-child { border-bottom: 0; padding-bottom: 0; }
+    .stat-icon { width: 45px; height: 45px; display: grid; place-items: center; flex: 0 0 45px; border-radius: 14px; background: rgba(97,230,230,.1); font-size: 1.35rem; }
+    .mini-stat strong { display: block; } .mini-stat span { color: var(--muted); font-size: .88rem; }
+    .hobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+    .hobby-card { overflow: hidden; position: relative; }
+    .hobby-card h3 { font-size: 1.55rem; margin-bottom: 12px; }
+    .hobby-card p { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .chip { font-size: .78rem; font-weight: 750; color: #dce5ff; border: 1px solid rgba(138,165,255,.25); background: rgba(91,140,255,.1); border-radius: 999px; padding: 7px 12px; }
+    .dashboard { background: linear-gradient(145deg, #20294a, #151a32); min-height: 320px; }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .dash-head strong { font-size: 1.05rem; }
+    .live { color: var(--cyan); font-size: .75rem; font-weight: 800; }
+    .dash-metric { padding: 19px; background: rgba(255,255,255,.055); border: 1px solid var(--line); border-radius: 17px; margin-bottom: 14px; }
+    .dash-metric small { color: var(--muted); }
+    .metric-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .metric-row b { font-size: 1.8rem; }
+    .bars { display: flex; align-items: end; gap: 8px; height: 74px; margin-top: 16px; }
+    .bars i { flex: 1; border-radius: 7px 7px 3px 3px; background: linear-gradient(to top, var(--blue), var(--cyan)); opacity: .9; }
+    .interest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .interest-card { min-height: 280px; transition: transform .25s, border-color .25s; }
+    .interest-card:hover { transform: translateY(-7px); border-color: rgba(97,230,230,.45); }
+    .interest-icon { width: 58px; height: 58px; display: grid; place-items: center; font-size: 1.8rem; border-radius: 18px; margin-bottom: 24px; background: linear-gradient(135deg, rgba(91,140,255,.23), rgba(165,107,255,.2)); }
+    .interest-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .interest-card p { color: var(--muted); font-size: .94rem; }
+    .contact-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; align-items: stretch; }
+    .contact-info { background: linear-gradient(145deg, rgba(91,140,255,.18), rgba(165,107,255,.12)); }
+    .contact-info h3 { font-size: 1.7rem; line-height: 1.2; margin-bottom: 18px; }
+    .contact-info p { color: var(--muted); }
+    .contact-note { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); color: #dce5ff; font-size: .9rem; }
+    form { display: grid; gap: 15px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    label { display: block; color: #dce2f7; font-size: .84rem; font-weight: 700; margin-bottom: 7px; }
+    input, textarea { width: 100%; color: var(--text); background: rgba(5,8,20,.5); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(91,140,255,.13); }
+    textarea { min-height: 125px; resize: vertical; }
+    .form-help { color: var(--muted); font-size: .78rem; }
+    .form-status { color: var(--cyan); font-size: .88rem; min-height: 1.4em; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-title { color: var(--text); font-weight: 850; }
+    .socials { display: flex; gap: 10px; }
+    .socials a { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--text); font-size: .78rem; font-weight: 800; transition: background .2s, transform .2s; }
+    .socials a:hover { background: rgba(91,140,255,.2); transform: translateY(-3px); }
+    @media (max-width: 800px) {
+      .hero { padding: 72px 0 55px; }
+      .hero-grid, .about-panel, .hobby-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 350px; }
+      .orb { width: 260px; height: 260px; }
+      .interest-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 66px 0; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav-inner { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; flex-direction: column; align-items: flex-start; gap: 15px; background: rgba(9,11,24,.98); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .hero { min-height: auto; }
+      h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .hero-art { min-height: 320px; }
+      .art-card { max-width: 330px; padding: 20px; }
+      .art-symbol { height: 145px; font-size: 5rem; }
+      .tag-one { right: -2px; top: 24px; } .tag-two { left: -2px; bottom: 24px; }
+      .interest-grid, .form-row { grid-template-columns: 1fr; }
+      .panel { padding: 23px; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">MY<span>PORTFOLIO.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Welcome to my space</div>
+          <h1>Hello, I'm a <span class="gradient-text">Future Media Creator!</span></h1>
+          <p class="hero-copy">I’m a Journalism and Mass Communication student exploring the exciting mix of storytelling, digital media, and AI-powered creativity. I love turning fresh ideas into engaging experiences.</p>
+          <a class="button" href="#about">Explore More <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-label="Creative media workspace illustration">
+          <div class="orb"></div>
+          <div class="art-card">
+            <div class="art-top"><span>CREATIVE MODE</span><span class="dots"><i></i><i></i><i></i></span></div>
+            <div class="art-symbol" aria-hidden="true">✦</div>
+            <div class="art-caption"><div><strong>Ideas into impact.</strong><span>Media · Technology · Creativity</span></div><span>✧ 01</span></div>
+          </div>
+          <div class="floating-tag tag-one">✳ Curious by nature</div>
+          <div class="floating-tag tag-two">◎ Always learning</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A little about me</div>
+          <h2>Learning, creating & <span class="gradient-text">connecting dots.</span></h2>
+          <p>My journey is all about discovering how communication and technology can work together.</p>
+        </div>
+        <div class="about-panel">
+          <article class="panel">
+            <p>I am currently studying Journalism and Mass Communication, where I am developing my understanding of media, communication, storytelling, and digital platforms.</p>
+            <p>Alongside my academic journey, I am learning no-code content creation using Artificial Intelligence tools. I enjoy exploring how AI can simplify the creative process and help transform ideas into engaging digital experiences.</p>
+            <p>My goal is to combine creativity, technology, and communication to explore new opportunities in the digital media world.</p>
+          </article>
+          <aside class="panel" aria-label="My learning interests">
+            <div class="mini-stat"><div class="stat-icon">🎙️</div><div><strong>Media & Storytelling</strong><span>Learning to communicate ideas with impact</span></div></div>
+            <div class="mini-stat"><div class="stat-icon">✨</div><div><strong>AI-Powered Creativity</strong><span>Exploring no-code tools and new workflows</span></div></div>
+            <div class="mini-stat"><div class="stat-icon">💡</div><div><strong>Always Exploring</strong><span>Turning curiosity into practical skills</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">My creative side</div>
+          <h2>Things I Love <span class="gradient-text">Creating.</span></h2>
+          <p>A hobby that brings together my interest in fitness, digital products, and problem-solving.</p>
+        </div>
+        <div class="hobby-grid">
+          <article class="panel hobby-card">
+            <div class="interest-icon">📱</div>
+            <h3>Gym Application Development</h3>
+            <p>One of my interesting hobbies is exploring gym application development. I enjoy learning how digital platforms can make fitness more organised, accessible, and engaging.</p>
+            <p>I am interested in understanding how fitness applications work, how users track their activities, and how technology can improve workout planning and fitness experiences.</p>
+            <p>This hobby allows me to explore the combination of technology, creativity, and practical problem-solving.</p>
+            <div class="chips"><span class="chip">Fitness</span><span class="chip">Technology</span><span class="chip">Creativity</span></div>
+          </article>
+          <article class="panel dashboard" aria-label="Illustrative fitness application dashboard">
+            <div class="dash-head"><strong>FITNESS OVERVIEW</strong><span class="live">● CONCEPT UI</span></div>
+            <div class="dash-metric">
+              <small>Weekly activity</small>
+              <div class="metric-row"><b>Stay active</b><span>↗ Progress</span></div>
+              <div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:66%"></i><i style="height:52%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:96%"></i><i style="height:72%"></i></div>
+            </div>
+            <div class="dash-metric">
+              <small>Designed around people</small>
+              <div class="metric-row"><b>Plan · Track · Grow</b><span>✦</span></div>
+              <small>Simple tools can make healthy habits easier to organise.</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Beyond the screen</div>
+          <h2>Curious about the <span class="gradient-text">world around me.</span></h2>
+          <p>From new places to outdoor trails and everyday movement, these are a few things I enjoy.</p>
+        </div>
+        <div class="interest-grid">
+          <article class="panel interest-card">
+            <div class="interest-icon">🌍</div>
+            <h3>Travelling</h3>
+            <p>I love exploring new places, experiencing different cultures, and discovering new environments. Travelling allows me to collect experiences, meet different people, and gain fresh perspectives.</p>
+          </article>
+          <article class="panel interest-card">
+            <div class="interest-icon">⛰️</div>
+            <h3>Hiking</h3>
+            <p>Hiking interests me because it offers an opportunity to explore nature, enjoy outdoor adventures, and challenge myself. I enjoy the idea of discovering scenic trails and experiencing peaceful surroundings.</p>
+          </article>
+          <article class="panel interest-card">
+            <div class="interest-icon">⚡</div>
+            <h3>Exercising</h3>
+            <p>Fitness and exercising are important interests of mine. I enjoy staying active, maintaining a healthy routine, and exploring different ways to improve strength, energy, and overall well-being.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Say hello</div>
+          <h2>Let's <span class="gradient-text">Connect!</span></h2>
+          <p>Thank you for visiting my webpage! I would love to connect with people who share similar interests in media, creativity, technology, fitness, and travel.</p>
+        </div>
+        <div class="contact-wrap">
+          <aside class="panel contact-info">
+            <h3>Have an idea or just want to say hello?</h3>
+            <p>Feel free to reach out! I’m always happy to connect, exchange ideas, and learn something new.</p>
+            <div class="contact-note">✦ Creativity, curiosity, and good conversations are always welcome.</div>
+          </aside>
+          <div class="panel">
+            <form id="contactForm">
+              <div class="form-row">
+                <div><label for="name">Full Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+                <div><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+              </div>
+              <div><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What's this about?" required></div>
+              <div><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
+              <button class="button" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+              <p class="form-help">Demo form: a backend or form service is required to deliver messages.</p>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-title">MY PORTFOLIO.</div><div>Creativity, curiosity, and continuous growth.</div></div>
+      <div class="socials" aria-label="Social media placeholders">
+        <a href="#contact" aria-label="Instagram placeholder">IG</a>
+        <a href="#contact" aria-label="LinkedIn placeholder">in</a>
+        <a href="#contact" aria-label="YouTube placeholder">YT</a>
+      </div>
+      <small>© <span id="year"></span> My Portfolio. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // This front-end demo validates the form but does not send or store messages.
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('formStatus').textContent =
+        'Thanks for reaching out! This demo form is ready for backend integration.';
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
