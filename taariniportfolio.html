@@ -45,6 +45,22 @@
     .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
     .nav-links a { color: var(--muted); font-size: .91rem; font-weight: 650; transition: color .2s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-admin-btn {
+      background: rgba(97,230,230,.1);
+      color: var(--cyan);
+      border: 1px solid rgba(97,230,230,.32);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .nav-admin-btn:hover, .nav-admin-btn:focus-visible {
+      background: rgba(97,230,230,.2);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
     .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 8px 12px; cursor: pointer; }
     .hero { padding: 104px 0 92px; min-height: 620px; display: flex; align-items: center; }
     .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; align-items: center; }
@@ -154,6 +170,87 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(5, 7, 16, .82); backdrop-filter: blur(12px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(460px, 100%);
+      background: linear-gradient(145deg, rgba(25,30,55,.98), rgba(14,18,34,.98));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow); max-height: 92vh; overflow-y: auto;
+    }
+    .modal-card.console-card { width: min(1040px, 100%); padding: 30px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+    .modal-head h3 { font-size: 1.45rem; letter-spacing: -.03em; }
+    .modal-sub { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+    .icon-close {
+      background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--text);
+      width: 36px; height: 36px; border-radius: 10px; cursor: pointer; flex: 0 0 36px;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .icon-close:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px;
+      background: rgba(255,255,255,.06); color: var(--text); font-weight: 700; font-size: .88rem; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--cyan); background: rgba(97,230,230,.12); }
+    .btn-secondary:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-danger {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(255,107,138,.4); border-radius: 999px; padding: 8px 14px;
+      background: rgba(255,107,138,.12); color: #ff9cb0; font-weight: 700; font-size: .82rem; cursor: pointer;
+    }
+    .btn-danger:hover { background: rgba(255,107,138,.22); border-color: #ff7c97; }
+    .btn-sm { padding: 7px 13px; font-size: .82rem; }
+    .console-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+    .console-box {
+      background: rgba(255,255,255,.035); border: 1px solid var(--line);
+      border-radius: 18px; padding: 20px;
+    }
+    .console-box-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+      border-radius: 999px; font-size: .78rem; font-weight: 750;
+      border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--muted);
+    }
+    .status-pill.ok { border-color: rgba(97,230,230,.45); background: rgba(97,230,230,.14); color: var(--cyan); }
+    .status-pill.err { border-color: rgba(255,107,138,.45); background: rgba(255,107,138,.14); color: #ff9cb0; }
+    .meta-list { display: grid; gap: 8px; font-size: .86rem; color: var(--muted); margin-bottom: 16px; }
+    .meta-list div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 6px; }
+    .meta-list strong { color: var(--text); font-weight: 650; text-align: right; word-break: break-word; }
+    .console-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: rgba(5,8,20,.35); }
+    table.records-table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 720px; }
+    .records-table th, .records-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+    .records-table th { color: var(--cyan); font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; background: rgba(255,255,255,.03); }
+    .records-table td { color: #e2e6fb; }
+    .records-table tr:last-child td { border-bottom: 0; }
+    .msg-cell { max-width: 260px; white-space: pre-wrap; word-break: break-word; color: var(--muted); }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .console-feedback { margin-top: 12px; font-size: .86rem; min-height: 1.3em; color: var(--cyan); }
+    .console-feedback.error { color: #ff9cb0; }
+    .gsi-material-button {
+      -moz-user-select: none; -webkit-user-select: none; -ms-user-select: none;
+      background-color: #ffffff; background-image: none; border: 1px solid #747775;
+      border-radius: 20px; box-sizing: border-box; color: #1f1f1f; cursor: pointer;
+      font-family: 'Roboto', arial, sans-serif; font-size: 14px; height: 40px;
+      letter-spacing: 0.25px; outline: none; overflow: hidden; padding: 0 14px;
+      position: relative; text-align: center; transition: background-color .218s, border-color .218s, box-shadow .218s;
+      vertical-align: middle; white-space: nowrap; width: auto; max-width: 400px; min-width: min-content;
+    }
+    .gsi-material-button .gsi-material-button-icon { height: 20px; margin-right: 10px; min-width: 20px; width: 20px; }
+    .gsi-material-button .gsi-material-button-content-wrapper { display: flex; align-items: center; flex-direction: row; flex-wrap: nowrap; height: 100%; justify-content: space-between; position: relative; width: 100%; }
+    .gsi-material-button .gsi-material-button-contents { flex-grow: 1; font-family: 'Roboto', arial, sans-serif; font-weight: 500; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+    .gsi-material-button:hover { box-shadow: 0 1px 2px 0 rgba(60, 64, 67, .30), 0 1px 3px 1px rgba(60, 64, 67, .15); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .console-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -168,6 +265,7 @@
           <li><a href="#hobbies">Hobbies</a></li>
           <li><a href="#interests">Interests</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><button type="button" class="nav-admin-btn" id="openAdminBtn">Admin</button></li>
         </ul>
       </nav>
     </div>
@@ -298,8 +396,8 @@
               </div>
               <div><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What's this about?" required></div>
               <div><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
-              <button class="button" type="submit">Send Message <span aria-hidden="true">↗</span></button>
-              <p class="form-help">Demo form: a backend or form service is required to deliver messages.</p>
+              <button class="button" id="contactSubmitBtn" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+              <p class="form-help">Submissions are stored in the application database and emailed when Gmail is connected.</p>
               <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -320,7 +418,164 @@
     </div>
   </footer>
 
-  <script>
+  <!-- Admin Password Modal -->
+  <div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="adminLoginTitle">Admin Console Access</h3>
+          <p class="modal-sub">Enter the administrator password to access database records and live Gmail status.</p>
+        </div>
+        <button type="button" class="icon-close" id="closeLoginModalBtn" aria-label="Close login modal">✕</button>
+      </div>
+      <form id="adminLoginForm">
+        <div>
+          <label for="adminPasswordInput">Password</label>
+          <input id="adminPasswordInput" name="password" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelLoginBtn">Cancel</button>
+          <button type="submit" class="button" id="adminLoginSubmitBtn">Unlock Console</button>
+        </div>
+        <p class="console-feedback error" id="adminLoginError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Console Modal -->
+  <div class="modal-backdrop" id="adminConsoleModal" role="dialog" aria-modal="true" aria-labelledby="adminConsoleTitle">
+    <div class="modal-card console-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="adminConsoleTitle">Admin Console</h3>
+          <p class="modal-sub">Manage contact database entries and monitor live Gmail integration.</p>
+        </div>
+        <div class="console-actions">
+          <button type="button" class="btn-secondary btn-sm" id="adminLogoutBtn">Lock / Log Out</button>
+          <button type="button" class="icon-close" id="closeConsoleModalBtn" aria-label="Close admin console">✕</button>
+        </div>
+      </div>
+
+      <div class="console-grid">
+        <div class="console-box">
+          <div class="console-box-head">
+            <strong>Live Gmail Integration</strong>
+            <span class="status-pill" id="gmailStatusBadge">Checking live...</span>
+          </div>
+          <div class="meta-list">
+            <div><span>Connected Account</span><strong id="gmailEmailVal">—</strong></div>
+            <div><span>Access Mode</span><strong id="gmailAccessTypeVal">—</strong></div>
+            <div><span>Stored Token</span><strong id="gmailTokenPreviewVal">—</strong></div>
+            <div><span>Last Live Check</span><strong id="gmailCheckedAtVal">—</strong></div>
+            <div><span>Live API Detail</span><strong id="gmailReasonVal">—</strong></div>
+          </div>
+          <div class="console-actions">
+            <button type="button" class="gsi-material-button" id="googleConnectBtn">
+              <div class="gsi-material-button-state"></div>
+              <div class="gsi-material-button-content-wrapper">
+                <div class="gsi-material-button-icon">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    <path fill="none" d="M0 0h48v48H0z"></path>
+                  </svg>
+                </div>
+                <span class="gsi-material-button-contents">Sign in with Google</span>
+              </div>
+            </button>
+            <button type="button" class="btn-secondary btn-sm" id="refreshGmailBtn">Refresh Status</button>
+            <button type="button" class="btn-secondary btn-sm" id="sendTestEmailBtn">Send Test Email</button>
+            <button type="button" class="btn-danger" id="disconnectGmailBtn">Disconnect</button>
+          </div>
+          <p class="console-feedback" id="gmailFeedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="console-box">
+          <div class="console-box-head">
+            <strong>Database Status & Records</strong>
+            <span class="status-pill" id="dbStatusBadge">Checking DB...</span>
+          </div>
+          <div class="meta-list">
+            <div><span>Database Engine</span><strong id="dbEngineVal">—</strong></div>
+            <div><span>Total Contact Entries</span><strong id="dbCountVal">0</strong></div>
+            <div><span>Admin Password Hash</span><strong id="dbAdminVal">—</strong></div>
+            <div><span>Gmail Credentials Row</span><strong id="dbGmailStoredVal">—</strong></div>
+          </div>
+          <div class="console-actions">
+            <button type="button" class="btn-secondary btn-sm" id="refreshRecordsBtn">Refresh Database Records</button>
+          </div>
+          <p class="console-feedback" id="recordsFeedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Subject</th>
+              <th>Message</th>
+              <th>Email Delivery</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr><td colspan="7">No records loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Record Modal -->
+  <div class="modal-backdrop" id="editRecordModal" role="dialog" aria-modal="true" aria-labelledby="editRecordTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="editRecordTitle">Edit Database Record</h3>
+          <p class="modal-sub">Update contact details and persist changes to the database.</p>
+        </div>
+        <button type="button" class="icon-close" id="closeEditModalBtn" aria-label="Close edit modal">✕</button>
+      </div>
+      <form id="editRecordForm">
+        <input type="hidden" id="editRecordId">
+        <div><label for="editName">Full Name</label><input id="editName" type="text" required></div>
+        <div><label for="editEmail">Email Address</label><input id="editEmail" type="email" required></div>
+        <div><label for="editSubject">Subject</label><input id="editSubject" type="text" required></div>
+        <div><label for="editMessage">Message</label><textarea id="editMessage" required></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="button">Save Changes</button>
+        </div>
+        <p class="console-feedback error" id="editRecordError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmActionModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="confirmTitle">Confirm Action</h3>
+          <p class="modal-sub" id="confirmDescription"></p>
+        </div>
+        <button type="button" class="icon-close" id="closeConfirmBtn" aria-label="Close confirmation">✕</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="button" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initGoogleAuth, signInWithGoogleForGmail, signOutGoogle } from '/public/firebase-gmail.js';
+
     const menuButton = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
 
@@ -338,13 +593,437 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // This front-end demo validates the form but does not send or store messages.
-    document.getElementById('contactForm').addEventListener('submit', event => {
-      event.preventDefault();
-      document.getElementById('formStatus').textContent =
-        'Thanks for reaching out! This demo form is ready for backend integration.';
-      event.target.reset();
+    // In-memory admin session token (never persisted in localStorage/sessionStorage)
+    let adminToken = null;
+    let confirmHandler = null;
+
+    const openAdminBtn = document.getElementById('openAdminBtn');
+    const adminLoginModal = document.getElementById('adminLoginModal');
+    const adminConsoleModal = document.getElementById('adminConsoleModal');
+    const editRecordModal = document.getElementById('editRecordModal');
+    const confirmActionModal = document.getElementById('confirmActionModal');
+
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const adminLoginError = document.getElementById('adminLoginError');
+
+    const gmailFeedback = document.getElementById('gmailFeedback');
+    const recordsFeedback = document.getElementById('recordsFeedback');
+
+    function setFeedback(el, message, isError = false) {
+      el.textContent = message || '';
+      el.classList.toggle('error', Boolean(isError));
+    }
+
+    function openModal(modalEl) {
+      modalEl.classList.add('open');
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.remove('open');
+    }
+
+    function askConfirmation({ title, description, confirmLabel = 'Confirm', onConfirm }) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDescription').textContent = description;
+      document.getElementById('confirmProceedBtn').textContent = confirmLabel;
+      confirmHandler = onConfirm;
+      openModal(confirmActionModal);
+    }
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+      confirmHandler = null;
+      closeModal(confirmActionModal);
     });
+    document.getElementById('closeConfirmBtn').addEventListener('click', () => {
+      confirmHandler = null;
+      closeModal(confirmActionModal);
+    });
+    document.getElementById('confirmProceedBtn').addEventListener('click', async () => {
+      const fn = confirmHandler;
+      confirmHandler = null;
+      closeModal(confirmActionModal);
+      if (typeof fn === 'function') {
+        await fn();
+      }
+    });
+
+    async function adminFetch(url, options = {}) {
+      const headers = {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${adminToken}`,
+      };
+      if (options.body && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        adminToken = null;
+        closeModal(adminConsoleModal);
+        openModal(adminLoginModal);
+        setFeedback(adminLoginError, 'Session expired. Please enter password again.', true);
+      }
+      return res;
+    }
+
+    function renderGmailState(credentials, liveStatus) {
+      const badge = document.getElementById('gmailStatusBadge');
+      const isLive = Boolean(liveStatus?.live && liveStatus?.connected);
+      badge.textContent = isLive ? '● LIVE CONNECTED' : '● DISCONNECTED';
+      badge.className = `status-pill ${isLive ? 'ok' : 'err'}`;
+
+      document.getElementById('gmailEmailVal').textContent =
+        liveStatus?.email || credentials?.email || 'Not connected';
+      document.getElementById('gmailAccessTypeVal').textContent =
+        credentials?.stored ? `${credentials.accessType || 'offline'} (DB persisted)` : '—';
+      document.getElementById('gmailTokenPreviewVal').textContent =
+        credentials?.stored ? credentials.tokenPreview : 'None in DB';
+      document.getElementById('gmailCheckedAtVal').textContent =
+        liveStatus?.checkedAt ? new Date(liveStatus.checkedAt).toLocaleString() : '—';
+      document.getElementById('gmailReasonVal').textContent =
+        liveStatus?.reason || '—';
+
+      document.getElementById('sendTestEmailBtn').disabled = !isLive;
+      document.getElementById('disconnectGmailBtn').disabled = !credentials?.stored;
+    }
+
+    function renderDbStatus(dbStatus) {
+      const badge = document.getElementById('dbStatusBadge');
+      const ok = Boolean(dbStatus?.connected);
+      badge.textContent = ok ? '● DB CONNECTED' : '● DB ERROR';
+      badge.className = `status-pill ${ok ? 'ok' : 'err'}`;
+
+      document.getElementById('dbEngineVal').textContent = dbStatus?.engine || 'SQLite';
+      document.getElementById('dbCountVal').textContent = String(dbStatus?.contactCount ?? 0);
+      document.getElementById('dbAdminVal').textContent = dbStatus?.adminConfigured
+        ? 'Verified (scrypt hash in DB)'
+        : 'Not set';
+      document.getElementById('dbGmailStoredVal').textContent = dbStatus?.gmailStored
+        ? 'Credentials saved in DB'
+        : 'Empty';
+    }
+
+    function renderRecordsTable(records) {
+      const tbody = document.getElementById('recordsTableBody');
+      tbody.textContent = '';
+
+      if (!Array.isArray(records) || records.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 7;
+        td.textContent = 'No contact entries stored in the database yet.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const rec of records) {
+        const tr = document.createElement('tr');
+
+        const tdId = document.createElement('td');
+        tdId.textContent = `#${rec.id}`;
+
+        const tdName = document.createElement('td');
+        tdName.textContent = rec.name;
+
+        const tdEmail = document.createElement('td');
+        tdEmail.textContent = rec.email;
+
+        const tdSubject = document.createElement('td');
+        tdSubject.textContent = rec.subject;
+
+        const tdMessage = document.createElement('td');
+        tdMessage.className = 'msg-cell';
+        tdMessage.textContent = rec.message;
+
+        const tdDelivery = document.createElement('td');
+        tdDelivery.className = 'msg-cell';
+        tdDelivery.textContent = rec.emailStatus || (rec.emailSent ? 'Sent' : 'Not sent');
+
+        const tdActions = document.createElement('td');
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'row-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn-secondary btn-sm';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => openEditModal(rec));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-danger';
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', () => {
+          askConfirmation({
+            title: `Delete Record #${rec.id}?`,
+            description: `Permanently delete the contact entry from ${rec.name} (${rec.email}) from the database?`,
+            confirmLabel: 'Delete Record',
+            onConfirm: () => deleteRecord(rec.id),
+          });
+        });
+
+        actionsWrap.appendChild(editBtn);
+        actionsWrap.appendChild(delBtn);
+        tdActions.appendChild(actionsWrap);
+
+        tr.append(tdId, tdName, tdEmail, tdSubject, tdMessage, tdDelivery, tdActions);
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function loadAdminRecords() {
+      const res = await adminFetch('/api/admin/records');
+      if (!res.ok) return;
+      const data = await res.json();
+      renderDbStatus(data.dbStatus);
+      renderRecordsTable(data.records);
+    }
+
+    async function refreshLiveGmailStatus() {
+      const badge = document.getElementById('gmailStatusBadge');
+      badge.textContent = 'Checking live...';
+      badge.className = 'status-pill';
+      setFeedback(gmailFeedback, 'Running live Gmail API check...');
+
+      const res = await adminFetch('/api/admin/gmail/status');
+      if (!res.ok) return;
+      const data = await res.json();
+      renderGmailState(data.credentials, data.liveStatus);
+      setFeedback(
+        gmailFeedback,
+        data.liveStatus?.live
+          ? `Live Gmail check passed for ${data.liveStatus.email}.`
+          : data.liveStatus?.reason || 'Gmail is not connected.',
+        !data.liveStatus?.live
+      );
+    }
+
+    function openEditModal(rec) {
+      document.getElementById('editRecordId').value = String(rec.id);
+      document.getElementById('editName').value = rec.name;
+      document.getElementById('editEmail').value = rec.email;
+      document.getElementById('editSubject').value = rec.subject;
+      document.getElementById('editMessage').value = rec.message;
+      setFeedback(document.getElementById('editRecordError'), '', false);
+      openModal(editRecordModal);
+    }
+
+    async function deleteRecord(id) {
+      const res = await adminFetch(`/api/admin/records/${id}`, { method: 'DELETE' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFeedback(recordsFeedback, data.error || 'Failed to delete record.', true);
+        return;
+      }
+      setFeedback(recordsFeedback, `Record #${id} deleted from database.`);
+      await loadAdminRecords();
+    }
+
+    // Contact form submission -> backend DB + Gmail API
+    document.getElementById('contactForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const statusEl = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim(),
+      };
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Saving to database and sending notification...';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          statusEl.textContent = data.error || 'Could not save your message.';
+          return;
+        }
+        statusEl.textContent = data.emailSent
+          ? `Message #${data.entry.id} saved and emailed to the portfolio owner!`
+          : `Message #${data.entry.id} saved to database. (${data.emailStatus})`;
+        form.reset();
+      } catch {
+        statusEl.textContent = 'Network error submitting message. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Open Admin flow
+    openAdminBtn.addEventListener('click', async () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+
+      if (adminToken) {
+        openModal(adminConsoleModal);
+        await Promise.all([loadAdminRecords(), refreshLiveGmailStatus()]);
+        return;
+      }
+      adminPasswordInput.value = '';
+      setFeedback(adminLoginError, '', false);
+      openModal(adminLoginModal);
+      adminPasswordInput.focus();
+    });
+
+    document.getElementById('closeLoginModalBtn').addEventListener('click', () => closeModal(adminLoginModal));
+    document.getElementById('cancelLoginBtn').addEventListener('click', () => closeModal(adminLoginModal));
+    document.getElementById('closeConsoleModalBtn').addEventListener('click', () => closeModal(adminConsoleModal));
+    document.getElementById('closeEditModalBtn').addEventListener('click', () => closeModal(editRecordModal));
+    document.getElementById('cancelEditBtn').addEventListener('click', () => closeModal(editRecordModal));
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      adminToken = null;
+      closeModal(adminConsoleModal);
+    });
+
+    adminLoginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setFeedback(adminLoginError, '', false);
+      const password = adminPasswordInput.value;
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setFeedback(adminLoginError, data.error || 'Authentication failed.', true);
+          return;
+        }
+
+        adminToken = data.token;
+        adminPasswordInput.value = '';
+        closeModal(adminLoginModal);
+        openModal(adminConsoleModal);
+
+        renderDbStatus(data.dbStatus);
+        renderGmailState(data.credentials, data.liveStatus);
+        setFeedback(
+          gmailFeedback,
+          data.liveStatus?.live
+            ? `Live Gmail check passed for ${data.liveStatus.email}.`
+            : data.liveStatus?.reason || 'Gmail not connected.',
+          !data.liveStatus?.live
+        );
+        await loadAdminRecords();
+      } catch {
+        setFeedback(adminLoginError, 'Network error contacting backend.', true);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('refreshRecordsBtn').addEventListener('click', async () => {
+      setFeedback(recordsFeedback, 'Refreshing records from database...');
+      await loadAdminRecords();
+      setFeedback(recordsFeedback, 'Database records refreshed.');
+    });
+
+    document.getElementById('refreshGmailBtn').addEventListener('click', refreshLiveGmailStatus);
+
+    document.getElementById('googleConnectBtn').addEventListener('click', async () => {
+      setFeedback(gmailFeedback, 'Opening Google sign-in...');
+      try {
+        const oauthData = await signInWithGoogleForGmail();
+        const res = await adminFetch('/api/admin/gmail/connect', {
+          method: 'POST',
+          body: JSON.stringify(oauthData),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setFeedback(gmailFeedback, data.error || 'Could not save Gmail credentials.', true);
+          if (data.liveStatus) renderGmailState(null, data.liveStatus);
+          return;
+        }
+        renderGmailState(data.credentials, data.liveStatus);
+        await loadAdminRecords();
+        setFeedback(gmailFeedback, `Connected & verified live: ${data.liveStatus.email}`);
+      } catch (err) {
+        setFeedback(gmailFeedback, err?.message || 'Google sign-in cancelled or failed.', true);
+      }
+    });
+
+    document.getElementById('sendTestEmailBtn').addEventListener('click', () => {
+      const targetEmail = document.getElementById('gmailEmailVal').textContent || 'your Gmail account';
+      askConfirmation({
+        title: 'Send Test Email via Gmail?',
+        description: `Send a live verification test email to ${targetEmail} using the stored Gmail credentials?`,
+        confirmLabel: 'Send Test Email',
+        onConfirm: async () => {
+          setFeedback(gmailFeedback, 'Sending test email via Gmail API...');
+          const res = await adminFetch('/api/admin/gmail/test-email', { method: 'POST' });
+          const data = await res.json().catch(() => ({}));
+          if (data.liveStatus) {
+            renderGmailState({ stored: true, email: data.liveStatus.email, accessType: 'offline', tokenPreview: document.getElementById('gmailTokenPreviewVal').textContent }, data.liveStatus);
+          }
+          if (!res.ok) {
+            setFeedback(gmailFeedback, data.error || 'Failed to send test email.', true);
+            return;
+          }
+          setFeedback(gmailFeedback, `Test email sent! Gmail Message ID: ${data.sendResult?.messageId}`);
+        },
+      });
+    });
+
+    document.getElementById('disconnectGmailBtn').addEventListener('click', () => {
+      askConfirmation({
+        title: 'Disconnect Gmail Integration?',
+        description: 'Remove the stored Gmail access token and credentials from the application database?',
+        confirmLabel: 'Disconnect',
+        onConfirm: async () => {
+          await signOutGoogle().catch(() => {});
+          const res = await adminFetch('/api/admin/gmail/disconnect', { method: 'POST' });
+          const data = await res.json().catch(() => ({}));
+          renderGmailState(data.credentials, data.liveStatus);
+          await loadAdminRecords();
+          setFeedback(gmailFeedback, 'Gmail credentials removed from database.');
+        },
+      });
+    });
+
+    document.getElementById('editRecordForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = document.getElementById('editRecordId').value;
+      const errEl = document.getElementById('editRecordError');
+      setFeedback(errEl, '', false);
+
+      const payload = {
+        name: document.getElementById('editName').value.trim(),
+        email: document.getElementById('editEmail').value.trim(),
+        subject: document.getElementById('editSubject').value.trim(),
+        message: document.getElementById('editMessage').value.trim(),
+      };
+
+      const res = await adminFetch(`/api/admin/records/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFeedback(errEl, data.error || 'Failed to update record.', true);
+        return;
+      }
+
+      closeModal(editRecordModal);
+      setFeedback(recordsFeedback, `Record #${id} updated in database.`);
+      await loadAdminRecords();
+    });
+
+    initGoogleAuth(() => {});
   </script>
 </body>
 </html>
